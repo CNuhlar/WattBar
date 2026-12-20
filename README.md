@@ -1,5 +1,11 @@
 # WattBar - macOS
 
+**[Download WattBar for macOS (.zip)](https://github.com/CNuhlar/WattBar-macOS/releases/latest/download/WattBar-macOS.zip)** · [Release notes](https://github.com/CNuhlar/WattBar-macOS/releases/latest)
+
+For Apple silicon MacBooks running macOS 13 or later. Unzip the download, move `WattBar.app` to Applications, and open it. Look for the wattage in the menu bar.
+
+The download is ad hoc signed and has no Apple notarization. macOS may block it on first launch. You can also [build from source](#build-and-run).
+
 WattBar shows live power readings in the macOS menu bar. Click the reading to see your battery percentage, adapter input, and system power together.
 
 <img src="docs/wattbar.png" alt="WattBar menu with battery level and power readings in watts" width="240">
