@@ -10,10 +10,10 @@ WattBar shows live power readings in the macOS menu bar. Click the reading to se
 | --- | --- |
 | ↑ 31.5 W | Power going into the battery |
 | ↓ 12.4 W | Power drawn from the battery |
-| ↑ 15.0 W | Adapter input when the battery is not charging |
+| — 15.0 W | Adapter input when the battery is not charging |
 | ↓ — W | Cable disconnected, awaiting a discharge reading |
 
-The arrow follows the connection. It switches to ↑ when macOS detects the adapter and ↓ when disconnected. An initial ↑ 0.0 W means the adapter has been detected but is not yet supplying power. Click the reading to see battery power and adapter input separately.
+The up arrow appears only while the battery is charging. A leading dash marks adapter input while charging is paused or the battery is full. You may briefly see `— 0.0 W` after connecting the cable, before power starts flowing. Click the reading to see battery power and adapter input separately.
 
 WattBar refreshes every five seconds and when macOS reports a power source change or wakes from sleep. When the Mac is charging, adapter input typically covers both the running system and the battery. For example, if the adapter supplies 38 W and the system uses 7 W, about 31 W goes into the battery. Adapter input is measured at the Mac, so it excludes losses at the wall outlet.
 

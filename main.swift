@@ -63,14 +63,21 @@ func display(_ p: Props) -> [String] {
     let percent = (p["CurrentCapacity"] as? NSNumber).map { " · \($0)%" } ?? ""
     // External power can be detected before charging starts.
     // Never show residual battery draw as the connected wattage.
-    let title = plugged ? "↑ " + watts(charging ? flow : input) : "↓ " + watts(flow)
+    let title: String
+    if !plugged {
+        title = "↓ " + watts(flow)
+    } else if charging {
+        title = "↑ " + watts(flow)
+    } else {
+        title = "— " + watts(input)
+    }
     return [title, (plugged ? "Plugged in" : "On battery") + percent,
             label + "    " + watts(flow), "Adapter input    " + (plugged ? watts(input) : "Disconnected"),
             "System power    " + watts(load)]
 }
 
 if CommandLine.arguments.contains("--check") {
-    for (ac, ma, prefix) in [(false,-2000,"↓ 24.0 W"),(true,2000,"↑ 24.0 W"),(true,0,"↑ 10.0 W")] {
+    for (ac, ma, prefix) in [(false,-2000,"↓ 24.0 W"),(true,2000,"↑ 24.0 W"),(true,0,"— 10.0 W")] {
         let test: Props = ["ExternalConnected":ac,"InstantAmperage":NSNumber(value:Int64(ma)),"Voltage":12000,"PowerTelemetryData":["SystemPowerIn":10000]]
         precondition(display(test)[0] == prefix)
     }
@@ -98,16 +105,18 @@ if CommandLine.arguments.contains("--check") {
                             "PowerTelemetryData": ["BatteryPower": -5878, "SystemPowerIn": 0]]
     precondition(display(reconnect)[0] == "↓ 5.9 W")
     reconnect["ExternalConnected"] = true
-    precondition(display(reconnect)[0] == "↑ 0.0 W")
+    precondition(display(reconnect)[0] == "— 0.0 W")
     precondition(display(reconnect)[2] == "Battery draw    5.9 W")
     reconnect["PowerTelemetryData"] = ["BatteryPower": -1200, "SystemPowerIn": 7700]
-    precondition(display(reconnect)[0] == "↑ 7.7 W")
+    precondition(display(reconnect)[0] == "— 7.7 W")
     reconnect["IsCharging"] = true
     reconnect["PowerTelemetryData"] = ["BatteryPower": 31500, "SystemPowerIn": 38100]
     precondition(display(reconnect)[0] == "↑ 31.5 W")
     reconnect["IsCharging"] = false
     reconnect["PowerTelemetryData"] = ["BatteryPower": 0, "SystemPowerIn": 0]
-    precondition(display(reconnect)[0] == "↑ 0.0 W")
+    precondition(display(reconnect)[0] == "— 0.0 W")
+    reconnect["PowerTelemetryData"] = ["BatteryPower": 0, "SystemPowerIn": 15000]
+    precondition(display(reconnect)[0] == "— 15.0 W")
     let rows = display(battery())
     print(rows.joined(separator:"\n"))
     exit(rows[0] == "— W" ? 1 : 0)
