@@ -10,9 +10,12 @@ WattBar shows live power readings in the macOS menu bar. Click the reading to se
 | --- | --- |
 | ↑ 31.5 W | Power going into the battery |
 | ↓ 12.4 W | Power drawn from the battery |
-| ⚡ 15.0 W | Total adapter input while plugged in with charging idle |
+| ↑ 15.0 W | Adapter input when the battery is not charging |
+| ↓ — W | Cable disconnected, awaiting a discharge reading |
 
-WattBar refreshes every two seconds. When the Mac is charging, adapter input typically covers both the running system and the battery. For example, if the adapter supplies 38 W and the system uses 7 W, about 31 W goes into the battery. Adapter input is measured at the Mac, so it excludes losses at the wall outlet.
+The arrow follows the connection. It switches to ↑ when macOS detects the adapter and ↓ when disconnected. An initial ↑ 0.0 W means the adapter has been detected but is not yet supplying power. Click the reading to see battery power and adapter input separately.
+
+WattBar refreshes every five seconds and when macOS reports a power source change or wakes from sleep. When the Mac is charging, adapter input typically covers both the running system and the battery. For example, if the adapter supplies 38 W and the system uses 7 W, about 31 W goes into the battery. Adapter input is measured at the Mac, so it excludes losses at the wall outlet.
 
 ## Build and run
 
@@ -33,6 +36,6 @@ The build script installs an ad hoc signed app in `~/Applications`. Quit WattBar
 ~/Applications/WattBar.app/Contents/MacOS/WattBar --check
 ```
 
-This checks the three display states with sample data, prints a live reading, and exits.
+This checks the display states and cable reconnection sequence with sample data, prints a live reading, and exits.
 
-WattBar reads AppleSmartBattery data locally through IOKit. Available fields vary by Mac and macOS version. When running on battery, WattBar uses current and voltage to estimate power when available. Missing readings appear as a dash. The app doesn't log readings or send them over the network.
+WattBar reads AppleSmartBattery data locally through IOKit. Available fields vary by Mac and macOS version. On battery, WattBar uses system load and falls back to discharge readings from battery power or current and voltage. Missing readings appear as a dash. The app keeps no history by default and sends no readings over the network.
