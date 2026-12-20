@@ -1,4 +1,4 @@
-# WattBar
+# WattBar - macOS
 
 WattBar shows live power readings in the macOS menu bar. Click the reading to see your battery percentage, adapter input, and system power together.
 
@@ -22,8 +22,8 @@ WattBar refreshes every five seconds and when macOS reports a power source chang
 Use an Apple silicon MacBook with macOS 13 or later and Xcode or the Xcode Command Line Tools installed.
 
 ```sh
-git clone git@github.com:CNuhlar/WattBar.git
-cd WattBar
+git clone git@github.com:CNuhlar/WattBar-macOS.git
+cd WattBar-macOS
 sh build.sh
 open ~/Applications/WattBar.app
 ```
